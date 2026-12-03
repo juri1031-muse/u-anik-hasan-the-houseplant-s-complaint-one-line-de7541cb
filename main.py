@@ -1,4 +1,4 @@
-import os
+from pathlib import Path
 
 TEXT = (
     "day 7 without water. i've started photosynthesizing out of spite. "
@@ -7,9 +7,9 @@ TEXT = (
 
 
 def main():
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(TEXT)
+    out = Path("/output/entry.txt")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(TEXT, encoding="utf-8")
 
 
 if __name__ == "__main__":
